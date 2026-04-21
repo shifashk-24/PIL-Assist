@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PIL Precedents | PIL Assist</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%96%3C/text%3E%3C/svg%3E">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* ================= ROOT ================= */
+
+        :root {
+            --bg: #f4f6f9;
+            --nav: #ffffff;
+            --text: #111827;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --primary: #1e3a8a;
+            --primary-hover: #142860;
+            --card: #ffffff;
+        }
+
+        body.dark-mode {
+            --bg: #0f1115;
+            --nav: #1a1c22;
+            --text: #ffffff;
+            --muted: #b0b0b0;
+            --border: #2a2d35;
+            --card: #1f222a;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: 0.3s ease;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 6%;
+            background: var(--nav);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-text {
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            color: var(--text);
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        /* ================= SECTION ================= */
+
+        .precedent-section {
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .controls input,
+        .controls select {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            min-width: 250px;
+            background: var(--card);
+            color: var(--text);
+        }
+
+        /* ================= GRID ================= */
+
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .case-card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .case-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .case-card p {
+            color: var(--muted);
+        }
+
+        .tag {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: var(--primary);
+            color: white;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .view-btn {
+            margin-top: 12px;
+            padding: 8px 14px;
+            background: var(--primary);
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .view-btn:hover {
+            background: var(--primary-hover);
+        }
+
+
+        /* ================= MODAL ================= */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--card);
+            padding: 30px;
+            width: 90%;
+            max-width: 650px;
+            border-radius: 12px;
+            transform: translateY(-20px);
+            transition: 0.3s;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-content h2 {
+            margin-top: 0;
+        }
+
+        .modal-body {
+            white-space: pre-line;
+            line-height: 1.7;
+            margin-top: 15px;
+        }
+
+        .download-btn {
+            margin-top: 20px;
+            padding: 10px 16px;
+            background: var(--primary);
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .close {
+            float: right;
+            cursor: pointer;
+            font-size: 22px;
+        }
+
+        /* =========================
+   FOOTER
+========================= */
+        .wrapper {
+            background-color: white;
+            padding: 25px 0;
+            margin-top: 60px;
+        }
+
+        .page-footer {
+            text-align: center;
+            color: black;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <span class="logo-text">⚖ PIL Assist</span>
+        <div class="nav-right">
+            <button id="themeToggle" class="icon-btn">
+                <i data-lucide="moon"></i>
+            </button>
+            <a href="index.html" class="nav-btn">Home</a>
+            <a href="pilgpt.html" class="nav-btn">PILGPT</a>
+            <a href="precedent.html" class="nav-btn">Precedents</a>
+            <a href="login.html" class="nav-btn">Login</a>
+            <a href="signup.html" class="nav-btn">Signup</a>
+        </div>
+    </nav>
+
+    <section class="precedent-section">
+        <h1 class="section-title">PIL Precedents</h1>
+
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="Search cases...">
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="environment">Environmental Protection</option>
+                <option value="exploitation">Labor Rights and Exploitation</option>
+                <option value="humanrights">Human Rights and Social Justice</option>
+                <option value="governance">Democratic Reforms and Governance</option>
+                <option value="consumerrights">Consumer Rights</option>
+            </select>
+        </div>
+
+        <div class="case-grid">
+
+            <div class="case-card" data-id="1" data-category="environment">
+                <h3>M.C. Mehta vs. Union of India (Taj Mahal Case) - 1997</h3>
+                <span class="tag">Environmental Protection</span>
+                <p>The Taj Mahal Case emerged from concerns regarding severe environmental degradation caused by
+                    industrial pollution in the Taj Trapezium Zone (TTZ)...</p>
+                <button class="view-btn" onclick="openModal('1')">View Full Case</button>
+            </div>
+
+            <div class="case-card" data-id="2" data-category="consumerrights">
+                <h3>Swami Achyutanand Tirth vs. Union of India - 2016</h3>
+                <span class="tag">Consumer Rights</span>
+                <p>This case addressed misleading advertisements by practitioners claiming to cure serious diseases
+                    through alternative medicine systems without scientific validation...</p>
+                <button class="view-btn" onclick="openModal('2')">View Full Case</button>
+            </div>
+
+            <div class="case-card" data-id="2" data-category="exploitation">
+                <h3>Bandhua Mukti Morcha vs. Union of India - 1984</h3>
+                <span class="tag">Labor Rights and Exploitation</span>
+                <p>This case addressed the issue of bonded laborers working in inhumane conditions in stone quarries....
+                </p>
+                <button class="view-btn" onclick="openModal('3')">View Full Case</button>
+            </div>
+
+            <div class="case-card" data-id="2" data-category="humanrights">
+                <h3>Vishaka vs. State of Rajasthan - 1997</h3>
+                <span class="tag">Human Rights and Social Justice</span>
+                <p>The Vishaka case arose after the brutal gang rape of a social worker, highlighting the absence of
+                    legal mechanisms to address workplace sexual harassment....</p>
+                <button class="view-btn" onclick="openModal('4')">View Full Case</button>
+            </div>
+
+            <div class="case-card" data-id="2" data-category="governance">
+                <h3>ADR vs. Union of India - 2002</h3>
+                <span class="tag">Democratic Reforms and Governance</span>
+                <p>This case dealt with electoral transparency and the public’s right to know the background of
+                    political candidates....</p>
+                <button class="view-btn" onclick="openModal('5')">View Full Case</button>
+            </div>
+
+            <div class="case-card" data-id="2" data-category="environment">
+                <h3>M.C. Mehta vs. Union of India (Ganga Pollution Case) - 1987</h3>
+                <span class="tag">Environmental Protection</span>
+                <p>The Ganga Pollution Case was one of the earliest environmental PILs targeting industrial pollution of
+                    the River Ganga....</p>
+                <button class="view-btn" onclick="openModal('6')">View Full Case</button>
+            </div>
+
+            <div class="case-card" data-id="2" data-category="exploitation">
+                <h3>Asiad Workers Case (PUDR vs. Union of India) - 1982</h3>
+                <span class="tag">Labor Rights and Exploitation</span>
+                <p>This case arose from allegations of labor exploitation during the construction of facilities for the
+                    1982 Asian Games in Delhi....</p>
+                <button class="view-btn" onclick="openModal('7')">View Full Case</button>
+            </div>
+
+            <div class="case-card" data-id="2" data-category="governance">
+                <h3>PUCL vs. Union of India (NOTA Case) - 2013</h3>
+                <span class="tag">Labor Rights and Exploitation</span>
+                <p>In this case, the Supreme Court recognized the right of voters to reject all candidates by
+                    introducing the NOTA (None of the Above) option in Electronic Voting Machines....</p>
+                <button class="view-btn" onclick="openModal('8')">View Full Case</button>
+            </div>
+
+            <div class="case-card" data-id="2" data-category="humanrights">
+                <h3>Hussainara Khatoon vs. State of Bihar - 1979</h3>
+                <span class="tag">Human Rights and Social Justice</span>
+                <p>This case exposed the shocking condition of undertrial prisoners in Bihar, many of whom had been
+                    imprisoned for years without trial....</p>
+                <button class="view-btn" onclick="openModal('9')">View Full Case</button>
+            </div>
+
+            <div class="case-card" data-id="2" data-category="environment">
+                <h3>Oleum Gas Leak Case (M.C. Mehta vs. Union of India)- 1986</h3>
+                <span class="tag">Labor Rights and Exploitation</span>
+                <p>The Oleum Gas Leak Case arose after a hazardous gas leak from Shriram Food and Fertilizer Industries
+                    in Delhi caused widespread panic and harm....</p>
+                <button class="view-btn" onclick="openModal('10')">View Full Case</button>
+            </div>
+
+            <div class="case-card" data-id="2" data-category="humanrights">
+                <h3>Parmanand Katara v. Union of India - 1989</h3>
+                <span class="tag">Labor Rights and Exploitation</span>
+                <p>This case is a landmark judgment in which the Supreme Court of India held that the preservation of
+                    human life is of paramount importance...</p>
+                <button class="view-btn" onclick="openModal('11')">View Full Case</button>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div class="modal-body" id="modalText"></div>
+            <button class="download-btn" onclick="downloadPDF()">Download Judgment</button>
+        </div>
+    </div>
+
+    <script>
+
+        const savedTheme = localStorage.getItem("pilassist-theme");
+        if (savedTheme === "dark") document.body.classList.add("dark-mode");
+        const themeToggle = document.getElementById("themeToggle");
+        themeToggle.innerHTML = document.body.classList.contains("dark-mode")
+            ? '<i data-lucide="sun"></i>'
+            : '<i data-lucide="moon"></i>';
+        lucide.createIcons();
+
+        /* Dark Mode */
+        themeToggle.addEventListener("click", function () {
+            document.body.classList.toggle("dark-mode");
+            localStorage.setItem("pilassist-theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
+            this.innerHTML = document.body.classList.contains("dark-mode")
+                ? '<i data-lucide="sun"></i>'
+                : '<i data-lucide="moon"></i>';
+            lucide.createIcons();
+        });
+
+        /* Case Database */
+        const caseData = {
+            "1": {
+                title: "M.C. Mehta vs. Union of India (Taj Mahal Case) – 1997",
+                content: `Category: Environmental Law / Cultural Heritage Protection
+Key Principle: Polluter Pays & Sustainable Development
+
+This landmark environmental case addressed the alarming deterioration of the Taj Mahal caused by industrial pollution in the Taj Trapezium Zone (TTZ). Environmental lawyer M.C. Mehta filed a Public Interest Litigation highlighting how emissions from nearby industries, brick kilns, and refineries were causing discoloration of the marble monument due to acid rain and air pollutants. Scientific reports confirmed that sulfur dioxide emissions were damaging the monument, threatening one of India’s most treasured cultural symbols.
+
+The Supreme Court, invoking Articles 21, 48A, and 51A(g) of the Constitution, held that environmental protection is integral to the right to life. It directed the closure, relocation, or conversion of polluting industries to cleaner fuels such as natural gas. The Court also emphasized sustainable development, ensuring economic progress without environmental degradation.
+
+The judgment strengthened the “Polluter Pays Principle” and reinforced judicial oversight in environmental governance. It demonstrated the Court’s willingness to intervene to preserve both ecological balance and national heritage.
+
+This case remains a milestone in Indian environmental jurisprudence and reflects the judiciary’s proactive role in protecting cultural and environmental assets for future generations.`
+            },
+            "2": {
+                title: "Swami Achyutanand Tirth vs. Union of India - 2016",
+                content: `Category: Consumer Protection / Medical Regulation
+Key Principle: Regulation of Misleading Medical Claims
+
+This case addressed misleading advertisements by practitioners claiming to cure serious diseases through alternative medicine systems without scientific validation. The petitioner argued that such advertisements endangered public health.
+
+The Supreme Court emphasized the need for regulatory mechanisms to prevent fraudulent medical claims. It underscored the state’s responsibility to protect citizens from deceptive practices affecting health and safety.
+
+The judgment reinforced consumer protection principles and highlighted the intersection of healthcare regulation and constitutional governance.`
+            },
+            "3": {
+                title: "Bandhua Mukti Morcha vs. Union of India - 1984",
+                content: `Category: Human Rights / Social Justice
+Key Principle: Protection Against Bonded Labour
+
+This case addressed the issue of bonded laborers working in inhumane conditions in stone quarries. The petitioner, a social organization, brought the matter before the Supreme Court under Article 32, highlighting violations of fundamental rights.
+
+The Court held that bonded labor violates Articles 21 and 23 of the Constitution. It emphasized that the right to live with dignity is an essential part of the right to life. The judgment expanded the meaning of Article 21 beyond mere physical survival to include humane working conditions, health, and social justice.
+
+Importantly, the Court adopted an activist approach by appointing commissions for fact-finding and issuing directions for rehabilitation. This case significantly expanded the scope of PIL and demonstrated that procedural technicalities cannot obstruct access to justice in matters concerning fundamental rights.`
+            },
+            "4": {
+                title: "Vishaka vs. State of Rajasthan - 1997",
+                content: `Category: Gender Justice
+Key Principle: Vishaka Guidelines
+
+The Vishaka case arose after the brutal gang rape of a social worker, highlighting the absence of legal mechanisms to address workplace sexual harassment. At the time, there was no specific legislation dealing with such issues.
+
+The Supreme Court invoked Articles 14, 19, and 21, holding that gender equality and dignity are fundamental rights. It also relied on international conventions such as CEDAW to fill legislative gaps. The Court framed the Vishaka Guidelines, making them binding law until Parliament enacted appropriate legislation.
+
+This case is a landmark in gender justice jurisprudence. It demonstrated judicial creativity in addressing legislative vacuum and significantly expanded workplace protections for women. The eventual enactment of the Sexual Harassment of Women at Workplace Act, 2013, was rooted in this judgment.`
+            },
+            "5": {
+                title: "ADR vs. Union of India - 2002",
+                content: `Category: Electoral Transparency
+Key Principle: Right to Know
+
+This case dealt with electoral transparency and the public’s right to know the background of political candidates. The petitioner argued that voters must have access to information regarding criminal records, assets, and educational qualifications.
+
+The Supreme Court held that the right to know is part of freedom of speech and expression under Article 19(1)(a). It directed the Election Commission to ensure disclosure of relevant candidate information.
+
+This decision significantly strengthened democratic accountability and informed voting. It marked a crucial step toward electoral reform and transparency in governance.`
+            },
+            "6": {
+                title: "M.C. Mehta vs. Union of India (Ganga Pollution Case) - 1987",
+                content: `Category: Environmental Law / Public Health
+Key Principle: Industrial Accountability
+
+The Ganga Pollution Case was one of the earliest environmental PILs targeting industrial pollution of the River Ganga. The petitioner sought judicial intervention against industries discharging untreated effluents into the river, posing severe risks to public health and aquatic life. Tanneries and other industrial units were identified as major contributors to toxic discharge.
+
+The Supreme Court held that industries cannot operate if they cause harm to the environment and public health. It directed the closure of polluting units that failed to install adequate treatment plants. The Court emphasized that financial incapacity cannot be a defense when fundamental rights are at stake. This marked a shift toward strict environmental accountability.
+
+Importantly, the Court interpreted Article 21 to include the right to a clean and healthy environment. The judgment also strengthened the enforcement of statutory frameworks like the Water (Prevention and Control of Pollution) Act. The case laid the foundation for judicial monitoring in environmental matters and expanded the scope of PIL in ecological protection.`
+            },
+            "7": {
+                title: "Asiad Workers Case (PUDR vs. Union of India) - 1982",
+                content: `Category: Labour Rights
+Key Principle: Non-payment of Minimum Wage = Forced Labour
+
+This case arose from allegations of labor exploitation during the construction of facilities for the 1982 Asian Games in Delhi. Workers were reportedly paid less than minimum wages and subjected to harsh working conditions.
+
+The Supreme Court held that non-payment of minimum wages amounts to forced labor under Article 23. It ruled that economic compulsion forcing a person to work for less than statutory wages is unconstitutional. The Court emphasized that fundamental rights apply equally to state-led development projects.
+
+The judgment strengthened labor rights jurisprudence and affirmed that constitutional protections cannot be bypassed in the name of national development. It also reinforced the Court’s willingness to intervene through PIL in cases involving vulnerable populations.`
+            },
+            "8": {
+                title: "PUCL vs. Union of India (NOTA Case) - 2013",
+                content: `Category: Electoral Rights
+Key Principle: Right to Reject
+
+In this case, the Supreme Court recognized the right of voters to reject all candidates by introducing the NOTA (None of the Above) option in Electronic Voting Machines.
+
+The Court held that freedom of expression includes the right not to vote for any candidate. It reasoned that enabling voters to express disapproval enhances democratic participation and political accountability.
+
+The judgment strengthened electoral democracy and reinforced the constitutional value of free expression in the voting process.`
+            },
+            "9": {
+                title: "Hussainara Khatoon vs. State of Bihar - 1979",
+                content: `Category: Criminal Justice Reform
+Key Principle: Right to Speedy Trial
+
+This case exposed the shocking condition of undertrial prisoners in Bihar, many of whom had been imprisoned for years without trial. The matter was brought before the Court through a series of newspaper reports.
+
+The Supreme Court declared that the right to a speedy trial is a fundamental right implicit in Article 21. It held that prolonged detention without trial violates constitutional guarantees. The Court ordered the release of thousands of undertrial prisoners.
+
+The judgment strengthened criminal justice reforms and emphasized that access to justice is a constitutional mandate. It transformed Article 21 into a powerful tool for procedural fairness and human rights protection.`
+            },
+            "10": {
+                title: "Oleum Gas Leak Case (M.C. Mehta vs. Union of India)- 1986",
+                content: `Category: Environmental Law / Industrial Liability
+Key Principle: Absolute Liability Doctrine
+
+The Oleum Gas Leak Case arose after a hazardous gas leak from Shriram Food and Fertilizer Industries in Delhi caused widespread panic and harm. The incident occurred shortly after the Bhopal Gas Tragedy, raising serious concerns about industrial safety in densely populated areas.
+
+In this case, the Supreme Court evolved the doctrine of Absolute Liability, going beyond the English rule of Strict Liability established in Rylands v. Fletcher. The Court held that enterprises engaged in hazardous activities are absolutely liable for any harm caused, without any exceptions. This meant that defenses such as “act of God” or third-party intervention were no longer acceptable in such cases.
+
+This doctrine was a major contribution to global environmental jurisprudence. The Court reasoned that industries earning profits from dangerous activities must bear the cost of any damage caused. The ruling strengthened public safety norms, reinforced Article 21 protections, and became a cornerstone of environmental liability law in India.`
+            },
+            "11": {
+                title: "Parmanand Katara v. Union of India - 1989",
+                content: `Category: Human Rights / Medical Law / Article 21
+Key Principle: Immediate medical aid is a fundamental right
+
+Parmanand Katara v. Union of India (1989) is a landmark judgment in which the Supreme Court of India held that the preservation of human life is of paramount importance and that every doctor, whether in a government or private hospital, has a professional obligation to extend immediate medical aid to an injured person without waiting for legal formalities. The case arose after a motorcyclist died because he was denied timely treatment by a hospital that insisted on procedural requirements and police clearance before admitting him. The incident highlighted a systemic issue where accident victims were often refused urgent care due to medico-legal complications.
+
+The Supreme Court, interpreting Article 21 of the Constitution (Right to Life), ruled that the right to life includes the right to receive timely medical treatment. The Court emphasized that procedural laws cannot override the fundamental duty to save a life. It categorically declared that no hospital or medical practitioner can refuse emergency medical assistance on the grounds that the case is medico-legal or that it requires prior police formalities. The judgment reinforced that human life is more valuable than bureaucratic procedures and that legal technicalities must not obstruct life-saving treatment.
+
+In its reasoning, the Court stressed that both state-run and private hospitals are bound by this constitutional obligation. It further directed the government to circulate the ruling widely to ensure compliance by medical institutions across the country. The judgment established that failure to provide immediate medical assistance would amount to a violation of Article 21. This decision strengthened the jurisprudence surrounding the right to life by expanding its scope beyond mere existence to include dignified survival and access to emergency healthcare.
+
+The impact of this case has been profound. It laid the foundation for subsequent legal developments concerning accident victim rights, emergency medical services, and Good Samaritan protections in India. The ruling reassured citizens that legal fear should never prevent medical professionals from acting to save lives. Today, Parmanand Katara remains a cornerstone precedent in Indian constitutional law, symbolizing the judiciary’s commitment to prioritizing human life above procedural constraints and reinforcing the humanitarian spirit embedded in Article 21.`
+            },
+        };
+        /* Search */
+        document.getElementById("searchInput").addEventListener("input", function () {
+            const query = this.value.toLowerCase();
+            document.querySelectorAll(".case-card").forEach(card => {
+                const id = card.dataset.id;
+                const fullText = (caseData[id].title + caseData[id].content).toLowerCase();
+                card.style.display = fullText.includes(query) ? "block" : "none";
+            });
+        });
+
+        /* Filter */
+        document.getElementById("categoryFilter").addEventListener("change", function () {
+            const val = this.value;
+            document.querySelectorAll(".case-card").forEach(card => {
+                card.style.display = (val === "all" || card.dataset.category === val) ? "block" : "none";
+            });
+        });
+
+        /* Modal */
+        function openModal(id) {
+            document.getElementById("modalTitle").innerText = caseData[id].title;
+            document.getElementById("modalText").innerText = caseData[id].content;
+            document.getElementById("modal").classList.add("show");
+        }
+
+        function closeModal() {
+            document.getElementById("modal").classList.remove("show");
+        }
+
+        window.onclick = function (e) {
+            if (e.target.id === "modal") closeModal();
+        };
+
+        /* Download */
+        async function downloadPDF() {
+            const title = document.getElementById("modalTitle").innerText;
+            const content = document.getElementById("modalText").innerText;
+
+            try {
+                const res = await fetch("/api/precedent-pdf", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ title, content })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+                const link = document.createElement("a");
+                link.href = data.pdfUrl;
+                link.download = data.fileName || "precedent.pdf";
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+            } catch (err) {
+                alert("Could not generate PDF: " + err.message);
+            }
+        }
+
+    </script>
+
+    <div class="wrapper">
+        <footer class="page-footer"> copyright &copy; PIL ASSIST 2026 | all rights reserved</footer>
+    </div>
+
+</body>
+
+</html>

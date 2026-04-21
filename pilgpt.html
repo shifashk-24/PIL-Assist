@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PILGPT | PIL Assist</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%96%3C/text%3E%3C/svg%3E">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --sidebar: #ffffff;
+      --chat-bg: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #1e3a8a;
+      --ai-msg: #eef2ff;
+      --user-msg: #03296a;
+    }
+
+    body.dark-mode {
+      --bg: #0f1115;
+      --sidebar: #1a1c22;
+      --chat-bg: #1f222a;
+      --text: #ffffff;
+      --muted: #b0b0b0;
+      --border: #2a2d35;
+      --primary: #3b82f6;
+      --ai-msg: #1e293b;
+      --user-msg: #03296a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      height: 100vh;
+    }
+
+    .sidebar {
+      width: 280px;
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .new-chat {
+      padding: 10px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .conversation-list {
+      margin-top: 10px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .conversation-item {
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.55));
+      color: var(--text);
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    body.dark-mode .conversation-item {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+    }
+
+    .conversation-item:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .conversation-item.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.15);
+    }
+
+    .conversation-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+
+    .conversation-time {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--chat-bg);
+    }
+
+    .topbar h1 {
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .chat-container {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      background: var(--bg);
+    }
+
+    .message {
+      max-width: 82%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .message a {
+      color: #0b57d0;
+      word-break: break-all;
+    }
+
+    .user {
+      background: var(--user-msg);
+      color: white;
+      margin-left: auto;
+    }
+
+    .ai {
+      background: var(--ai-msg);
+    }
+
+    .status {
+      margin: 6px 20px;
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 16px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      padding: 10px 15px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--chat-bg);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .controls select,
+    .controls input[type="file"],
+    .controls input[type="text"] {
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+    }
+
+    .draft-meta {
+      display: none;
+      width: 100%;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .draft-meta input {
+      flex: 1 1 220px;
+      min-width: 180px;
+    }
+
+    .input-area {
+      padding: 15px;
+      background: var(--chat-bg);
+      display: flex;
+      gap: 10px;
+    }
+
+    .input-area input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+    }
+
+    .input-area button {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .input-area button:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        display: none;
+      }
+
+      .message {
+        max-width: 92%;
+      }
+    }
+  </style>
+</head>
+
+<body data-auth-page="chat">
+  <div class="sidebar">
+    <h2>⚖ PILGPT</h2>
+    <button id="newChatBtn" class="new-chat">+ New Chat</button>
+    <small style="color:var(--muted)">Saved Conversations</small>
+    <div id="conversationList" class="conversation-list"></div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <h1>PILGPT</h1>
+      <div>
+        <span id="userLabel" style="font-size:12px;color:var(--muted);margin-right:10px;"></span>
+        <button id="logoutBtn" class="icon-btn" title="Logout"
+          style="border:1px solid var(--border);padding:6px 10px;border-radius:8px;margin-right:10px;">Logout</button>
+        <button id="homeBtn" class="icon-btn" title="home" href="index.html"
+          style="border:1px solid var(--border);padding:6px 10px;border-radius:8px;margin-right:10px;">Home</button>
+        <button id="precedentBtn" class="icon-btn" title="precedent" href="precedent.html"
+          style="border:1px solid var(--border);padding:6px 10px;border-radius:8px;margin-right:10px;">Precedent</button>
+        <button id="themeToggle" class="icon-btn" title="Toggle theme"><i data-lucide="moon"></i></button>
+      </div>
+    </div>
+
+    <div id="statusText" class="status"></div>
+    <div id="chatContainer" class="chat-container"></div>
+
+    <div class="controls">
+      <label for="modeSelect">Mode:</label>
+      <select id="modeSelect">
+        <option value="qa">PIL Q&A</option>
+        <option value="admissibility">PIL Acceptability Check</option>
+        <option value="draft">Generate PIL Draft</option>
+      </select>
+      <div id="draftMeta" class="draft-meta">
+        <input type="text" id="petitionerName" placeholder="Petitioner name">
+        <input type="text" id="organizationName" placeholder="Organisation / organization name">
+      </div>
+      <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.webp" multiple>
+      <small id="fileHint" style="color:var(--muted)">No files selected. Files are uploaded automatically when you click
+        Send.</small>
+    </div>
+
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Ask about PIL cases, rights, maintainability, or reliefs...">
+      <button id="sendBtn" type="button">Send</button>
+    </div>
+  </div>
+
+  <script>
+  const savedTheme = localStorage.getItem("pilassist-theme");
+  if (savedTheme === "dark") document.body.classList.add("dark-mode");
+  const themeToggle = document.getElementById("themeToggle");
+  themeToggle.innerHTML = document.body.classList.contains("dark-mode")
+    ? '<i data-lucide="sun"></i>'
+    : '<i data-lucide="moon"></i>';
+  lucide.createIcons();
+
+    let currentConversationId = null;
+    let conversations = [];
+    let sending = false;
+
+    const chat = document.getElementById("chatContainer");
+    const input = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const fileInput = document.getElementById("fileInput");
+    const fileHint = document.getElementById("fileHint");
+    const statusText = document.getElementById("statusText");
+    const modeSelect = document.getElementById("modeSelect");
+    const draftMeta = document.getElementById("draftMeta");
+    const petitionerNameInput = document.getElementById("petitionerName");
+    const organizationNameInput = document.getElementById("organizationName");
+    const newChatBtn = document.getElementById("newChatBtn");
+    const conversationList = document.getElementById("conversationList");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const homeBtn = document.getElementById("homeBtn");
+    const precedentBtn = document.getElementById("precedentBtn");
+    const userLabel = document.getElementById("userLabel");
+
+    function setStatus(msg, isError = false) {
+      statusText.textContent = msg || "";
+      statusText.style.color = isError ? "#b91c1c" : "var(--muted)";
+    }
+
+    async function getJson(url) {
+      const res = await fetch(url, { credentials: "same-origin" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    async function postJson(url, body) {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify(body || {})
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    async function postForm(url, formData) {
+      const res = await fetch(url, {
+        method: "POST",
+        body: formData,
+        credentials: "same-origin"
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    async function streamForm(url, formData, handlers) {
+      const res = await fetch(url, {
+        method: "POST",
+        body: formData,
+        credentials: "same-origin"
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() || "";
+
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          const item = JSON.parse(line);
+          if (item.type === "meta" && handlers?.onMeta) handlers.onMeta(item);
+          if (item.type === "delta" && handlers?.onDelta) handlers.onDelta(item);
+          if (item.type === "done" && handlers?.onDone) handlers.onDone(item);
+          if (item.type === "error") throw new Error(item.error || "Streaming failed.");
+        }
+      }
+    }
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function formatAiMessage(text) {
+      let safe = escapeHtml(text);
+      safe = safe.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+      safe = safe.replace(/\b(Article\s+\d+[A-Z]?\s+of\s+the\s+Indian\s+Constitution:)/gi, '<strong>$1</strong>');
+
+      const lines = safe.split("\n").map((line) => {
+        const trimmed = line.trim();
+        if (/^\*/.test(trimmed)) return `- ${trimmed.replace(/^\*\s*/, "")}`;
+        if (/^(<strong>)?(Q:|A:)/i.test(trimmed)) return `- ${trimmed}`;
+        return line;
+      });
+
+      return lines.join("<br>");
+    }
+
+    function renderMessages(messages) {
+      chat.innerHTML = "";
+      for (const msg of messages || []) {
+        chat.appendChild(createMessageElement(msg));
+      }
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function createMessageElement(msg) {
+      const el = document.createElement("div");
+      el.className = `message ${msg.role === "user" ? "user" : "ai"}`;
+
+      const text = document.createElement("div");
+      const isAssistant = msg.role !== "user";
+      if (isAssistant) text.innerHTML = formatAiMessage(msg.text);
+      else text.textContent = msg.text;
+      el.appendChild(text);
+
+      if (msg.linkUrl) {
+        const link = document.createElement("a");
+        link.href = msg.linkUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Download Ready PIL PDF";
+        el.appendChild(document.createElement("br"));
+        el.appendChild(link);
+      }
+
+      return el;
+    }
+
+    function renderConversationList() {
+      conversationList.innerHTML = "";
+      for (const conv of conversations) {
+        const btn = document.createElement("button");
+        btn.className = `conversation-item ${conv.id === currentConversationId ? "active" : ""}`;
+
+        const title = document.createElement("div");
+        title.className = "conversation-title";
+        title.textContent = conv.title || "New conversation";
+
+        const time = document.createElement("div");
+        time.className = "conversation-time";
+        time.textContent = new Date(conv.updated_at || conv.updatedAt || conv.created_at || Date.now()).toLocaleString();
+
+        btn.appendChild(title);
+        btn.appendChild(time);
+        btn.addEventListener("click", () => loadConversation(conv.id));
+        conversationList.appendChild(btn);
+      }
+    }
+
+    function refreshFileHint() {
+      const files = Array.from(fileInput.files || []);
+      if (!files.length) {
+        fileHint.textContent = "No files selected. Files are uploaded automatically when you click Send.";
+        return;
+      }
+      fileHint.textContent = `${files.length} file(s) selected: ${files.map((f) => f.name).join(", ")}`;
+    }
+
+    function refreshDraftMeta() {
+      draftMeta.style.display = modeSelect.value === "draft" ? "flex" : "none";
+    }
+
+    async function loadConversation(conversationId) {
+      currentConversationId = conversationId;
+      const data = await getJson(`/api/conversations/${conversationId}`);
+      renderMessages(data.messages || []);
+      renderConversationList();
+    }
+
+    async function loadConversations() {
+      const data = await getJson("/api/conversations");
+      conversations = data.conversations || [];
+
+      if (!conversations.length) {
+        const created = await postJson("/api/conversations", { title: "New conversation" });
+        conversations = [created];
+      }
+
+      renderConversationList();
+      if (!currentConversationId) currentConversationId = conversations[0].id;
+      await loadConversation(currentConversationId);
+    }
+
+    async function sendMessage() {
+      if (sending) return;
+      const question = input.value.trim();
+      if (!question) return;
+
+      input.value = "";
+      sending = true;
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Sending...";
+
+      chat.appendChild(createMessageElement({ role: "user", text: question }));
+      const pendingEl = createMessageElement({ role: "assistant", text: "PILGPT is preparing a response..." });
+      chat.appendChild(pendingEl);
+      chat.scrollTop = chat.scrollHeight;
+
+      try {
+        const formData = new FormData();
+        formData.append("conversationId", currentConversationId || "");
+        formData.append("question", question);
+        formData.append("mode", modeSelect.value);
+        if (modeSelect.value === "draft") {
+          formData.append("petitioner_name", petitionerNameInput.value.trim());
+          formData.append("organization_name", organizationNameInput.value.trim());
+        }
+        for (const f of Array.from(fileInput.files || [])) formData.append("files", f);
+
+        setStatus("Generating response...");
+        if (modeSelect.value === "draft") {
+          const data = await postForm("/api/chat", formData);
+          currentConversationId = data.conversationId || currentConversationId;
+          pendingEl.remove();
+          chat.appendChild(createMessageElement({ role: "assistant", text: data.answer, linkUrl: data.linkUrl }));
+          chat.scrollTop = chat.scrollHeight;
+          petitionerNameInput.value = "";
+          organizationNameInput.value = "";
+        } else {
+          const textNode = pendingEl.querySelector("div");
+          textNode.innerHTML = "";
+          await streamForm("/api/chat/stream", formData, {
+            onMeta(item) {
+              currentConversationId = item.conversationId || currentConversationId;
+            },
+            onDelta(item) {
+              textNode.innerHTML += escapeHtml(item.text);
+              chat.scrollTop = chat.scrollHeight;
+            },
+            onDone(item) {
+              const finalHtml = formatAiMessage(item.answer || textNode.textContent || "");
+              textNode.innerHTML = finalHtml;
+            }
+          });
+        }
+
+        fileInput.value = "";
+        refreshFileHint();
+        loadConversations().catch(() => { });
+        setStatus("Response received.");
+      } catch (err) {
+        pendingEl.remove();
+        setStatus(err.message, true);
+      } finally {
+        sending = false;
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send";
+      }
+    }
+
+    async function ensureAuth() {
+      const data = await getJson("/api/auth/me");
+      if (!data.authenticated) {
+        window.location.href = "login.html";
+        return false;
+      }
+      userLabel.textContent = data.user.name || data.user.email;
+      return true;
+    }
+
+    newChatBtn.addEventListener("click", async () => {
+      try {
+        const created = await postJson("/api/conversations", { title: "New conversation" });
+        currentConversationId = created.id;
+        await loadConversations();
+        setStatus("New conversation started.");
+      } catch (err) {
+        setStatus(err.message, true);
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await postJson("/api/auth/logout", {});
+      window.location.href = "login.html";
+    });
+
+    homeBtn.addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+
+    precedentBtn.addEventListener("click", () => {
+      window.location.href = "precedent.html";
+    });
+
+    fileInput.addEventListener("change", refreshFileHint);
+    modeSelect.addEventListener("change", refreshDraftMeta);
+    sendBtn.addEventListener("click", sendMessage);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    themeToggle.addEventListener("click", function () {
+      document.body.classList.toggle("dark-mode");
+      localStorage.setItem("pilassist-theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
+      this.innerHTML = document.body.classList.contains("dark-mode")
+        ? '<i data-lucide="sun"></i>'
+        : '<i data-lucide="moon"></i>';
+      lucide.createIcons();
+    });
+
+    (async () => {
+      try {
+        const ok = await ensureAuth();
+        if (!ok) return;
+        refreshFileHint();
+        refreshDraftMeta();
+        await loadConversations();
+      } catch (err) {
+        setStatus(err.message, true);
+      }
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,280 @@
+{
+  "core": {
+    "articles": [
+      "Articles 12 and 13 of the Constitution of India, where definition and enforceability of Fundamental Rights are relevant.",
+      "Article 14 of the Constitution of India.",
+      "Article 15 of the Constitution of India.",
+      "Article 16 of the Constitution of India.",
+      "Article 17 of the Constitution of India.",
+      "Article 19 of the Constitution of India.",
+      "Article 21 of the Constitution of India.",
+      "Article 21A of the Constitution of India, where education issues arise.",
+      "Articles 23 and 24 of the Constitution of India, where exploitation, forced labour, or child labour issues arise.",
+      "Articles 25 to 28 of the Constitution of India, where freedom of religion issues arise.",
+      "Article 32 and Article 226 of the Constitution of India, as applicable to writ jurisdiction.",
+      "Articles 38, 39(a), 39(d), 39(e), 41, 42, 47, and 48A of the Constitution of India, where directive principles support the relief sought.",
+      "Article 51A(g) of the Constitution of India, where environmental duties are relevant."
+    ],
+    "writs": [
+      "Habeas Corpus for illegal detention.",
+      "Mandamus to compel performance of a public duty.",
+      "Certiorari to quash an illegal order or proceeding.",
+      "Prohibition to prevent a lower court or tribunal from acting without jurisdiction.",
+      "Quo Warranto to challenge unlawful occupation of a public office."
+    ],
+    "doctrines": [
+      "Doctrine of Public Trust.",
+      "Doctrine of Absolute Liability.",
+      "Doctrine of Sustainable Development.",
+      "Precautionary Principle.",
+      "Polluter Pays Principle.",
+      "Basic Structure Doctrine.",
+      "Relaxation of locus standi in Public Interest Litigation.",
+      "Principles of Natural Justice.",
+      "Audi Alteram Partem.",
+      "Nemo Judex in Causa Sua."
+    ],
+    "cases": [
+      "M.C. Mehta line of cases on environment and public law remedies.",
+      "Vishaka v. State of Rajasthan on women's rights and workplace protection.",
+      "Maneka Gandhi v. Union of India on expansive interpretation of Article 21.",
+      "Hussainara Khatoon v. State of Bihar on speedy trial and access to justice.",
+      "Bandhua Mukti Morcha v. Union of India on bonded labour and PIL maintainability.",
+      "PUCL line of cases on right to food, civil liberties, and privacy-related issues.",
+      "Association for Democratic Reforms case on electoral transparency."
+    ]
+  },
+  "topics": [
+    {
+      "id": "rti",
+      "keywords": ["rti", "right to information", "information commission", "pio", "cpio", "spio", "fee rule"],
+      "provisions": [
+        "Article 19(1)(a) of the Constitution of India.",
+        "Article 14 of the Constitution of India.",
+        "Article 21 of the Constitution of India, where denial of information affects dignity, liberty, or fair process.",
+        "Sections 2(f), 2(j), 3, 4, 5, 6, 7, 8, 9, 10, 11, 18, 19, 20, 22, 27, and 28 of the Right to Information Act, 2005, as relevant.",
+        "The Right to Information (Regulation of Fee and Cost) Rules, 2005 / applicable central or competent-authority RTI fee and cost rules.",
+        "Any impugned High Court or public authority RTI rules, notifications, or administrative circulars requiring judicial review."
+      ],
+      "grounds": [
+        "Because the impugned rule or action may be ultra vires the Right to Information Act, 2005.",
+        "Because subordinate legislation cannot whittle down the substantive right conferred by the parent Act.",
+        "Because unreasonable fee or procedural restrictions can defeat the citizen's right to information."
+      ],
+      "sources": [
+        {
+          "title": "The Right to Information Act, 2005",
+          "url": "https://www.indiacode.nic.in/bitstream/123456789/19794/1/rti_act_2005.pdf"
+        },
+        {
+          "title": "India Code browse page for the RTI Act, 2005",
+          "url": "https://www.indiacode.nic.in/handle/123456789/21578?view_type=browse"
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "keywords": ["environment", "pollution", "air", "water", "forest", "ecology", "garbage", "waste", "river"],
+      "provisions": [
+        "Articles 14 and 21 of the Constitution of India.",
+        "Article 48A of the Constitution of India.",
+        "Article 51A(g) of the Constitution of India.",
+        "The Environment (Protection) Act, 1986 and applicable rules.",
+        "The Air (Prevention and Control of Pollution) Act, 1981, where applicable.",
+        "The Water (Prevention and Control of Pollution) Act, 1974, where applicable."
+      ],
+      "grounds": [
+        "Because environmental degradation affects the right to life under Article 21.",
+        "Because public authorities have statutory and constitutional duties to prevent ecological harm."
+      ],
+      "sources": [
+        {
+          "title": "Environment (Protection) Act, 1986",
+          "url": "https://www.indiacode.nic.in/handle/123456789/4316?view_type=search"
+        }
+      ]
+    },
+    {
+      "id": "environmental_protection",
+      "keywords": ["environmental protection", "climate", "biodiversity", "wetland", "mining", "deforestation", "industrial discharge"],
+      "provisions": [
+        "Articles 14, 21, 48A, and 51A(g) of the Constitution of India.",
+        "The Environment (Protection) Act, 1986 and applicable rules.",
+        "The Air (Prevention and Control of Pollution) Act, 1981, where applicable.",
+        "The Water (Prevention and Control of Pollution) Act, 1974, where applicable.",
+        "The Forest (Conservation) Act, 1980, where applicable.",
+        "The Biological Diversity Act, 2002, where applicable."
+      ],
+      "grounds": [
+        "Because environmental degradation and ecological loss directly affect the right to life under Article 21.",
+        "Because the State and public authorities are constitutionally obligated to protect and improve the environment.",
+        "Because failure to regulate polluting or destructive activity defeats statutory environmental safeguards."
+      ],
+      "sources": [
+        {
+          "title": "Environment (Protection) Act, 1986",
+          "url": "https://www.indiacode.nic.in/handle/123456789/4316?view_type=search"
+        },
+        {
+          "title": "Forest (Conservation) Act, 1980",
+          "url": "https://www.indiacode.nic.in/handle/123456789/1532?view_type=search"
+        }
+      ]
+    },
+    {
+      "id": "labor_rights_and_exploitation",
+      "keywords": ["labor rights", "labour rights", "labour exploitation", "worker exploitation", "minimum wages", "migrant worker", "bonded labour", "child labour", "unsafe workplace"],
+      "provisions": [
+        "Articles 14, 21, 23, 24, 39, 41, 42, and 43 of the Constitution of India, as applicable.",
+        "The Code on Wages, 2019, where wage-related grievances arise.",
+        "The Occupational Safety, Health and Working Conditions Code, 2020, where applicable.",
+        "The Bonded Labour System (Abolition) Act, 1976, where forced labour issues arise.",
+        "The Child and Adolescent Labour (Prohibition and Regulation) Act, 1986, where applicable."
+      ],
+      "grounds": [
+        "Because exploitative labour conditions offend Articles 21, 23, and 24 of the Constitution of India.",
+        "Because the State is constitutionally obligated to secure humane conditions of work and protection against exploitation.",
+        "Because non-enforcement of labour welfare laws frustrates statutory rights of vulnerable workers."
+      ],
+      "sources": [
+        {
+          "title": "Code on Wages, 2019",
+          "url": "https://www.indiacode.nic.in/handle/123456789/13008?view_type=search"
+        },
+        {
+          "title": "Bonded Labour System (Abolition) Act, 1976",
+          "url": "https://www.indiacode.nic.in/handle/123456789/15437?view_type=search"
+        }
+      ]
+    },
+    {
+      "id": "human_rights_and_social_justice",
+      "keywords": ["human rights", "social justice", "dalit", "tribal", "atrocity", "discrimination", "manual scavenging", "rehabilitation", "homeless", "social welfare"],
+      "provisions": [
+        "Articles 14, 15, 17, 19, 21, 38, 39A, 41, 46, and 47 of the Constitution of India, as applicable.",
+        "The Protection of Human Rights Act, 1993, where applicable.",
+        "The Scheduled Castes and the Scheduled Tribes (Prevention of Atrocities) Act, 1989, where applicable.",
+        "The Prohibition of Employment as Manual Scavengers and their Rehabilitation Act, 2013, where applicable.",
+        "Relevant welfare, rehabilitation, and anti-discrimination legislation applicable to the facts."
+      ],
+      "grounds": [
+        "Because the impugned action perpetuates inequality, discrimination, or denial of dignity contrary to Articles 14, 15, 17, and 21.",
+        "Because constitutional governance requires affirmative protection of vulnerable and marginalized communities.",
+        "Because denial of basic entitlements or protection frustrates the social justice mandate of the Constitution."
+      ],
+      "sources": [
+        {
+          "title": "Protection of Human Rights Act, 1993",
+          "url": "https://www.indiacode.nic.in/handle/123456789/1998?view_type=search"
+        },
+        {
+          "title": "SC/ST (Prevention of Atrocities) Act, 1989",
+          "url": "https://www.indiacode.nic.in/handle/123456789/2003?view_type=search"
+        }
+      ]
+    },
+    {
+      "id": "democratic_reforms_and_governance",
+      "keywords": ["democratic reforms", "governance reform", "electoral reform", "voter rights", "election transparency", "candidate disclosure", "public accountability", "governance transparency"],
+      "provisions": [
+        "Articles 14, 19(1)(a), 21, 32, and 226 of the Constitution of India, as applicable.",
+        "The Right to Information Act, 2005, where transparency and disclosure issues arise.",
+        "The Representation of the People Act, 1951, where electoral governance issues arise.",
+        "Relevant municipal, administrative, anti-corruption, and delegated-legislation framework applicable to the dispute."
+      ],
+      "grounds": [
+        "Because democratic accountability depends upon transparent and non-arbitrary governance.",
+        "Because public authorities are bound to act within the limits of statute and constitutional principle.",
+        "Because opaque or arbitrary governance erodes public trust and the rule of law."
+      ],
+      "sources": [
+        {
+          "title": "Representation of the People Act, 1951",
+          "url": "https://www.indiacode.nic.in/handle/123456789/2441?view_type=search"
+        },
+        {
+          "title": "Constitution of India (official Legislative Department page)",
+          "url": "https://legislative.gov.in/constitution-of-india/"
+        }
+      ]
+    },
+    {
+      "id": "consumer_rights",
+      "keywords": ["consumer rights", "consumer protection", "defective product", "service deficiency", "unfair trade practice", "misleading advertisement", "e-commerce fraud", "unsafe goods"],
+      "provisions": [
+        "Articles 14 and 21 of the Constitution of India, where public law dimensions arise.",
+        "The Consumer Protection Act, 2019, where applicable.",
+        "The Central Consumer Protection Authority framework and applicable consumer protection rules, where relevant.",
+        "Relevant sectoral regulations governing food, medicine, e-commerce, telecom, insurance, or essential services, depending on facts."
+      ],
+      "grounds": [
+        "Because failure to regulate harmful consumer practices can affect public health, safety, and fair treatment.",
+        "Because systemic deficiency in public oversight may justify PIL where the issue affects consumers at large.",
+        "Because misleading, unsafe, or exploitative trade practices require effective public law intervention where statutory enforcement fails."
+      ],
+      "sources": [
+        {
+          "title": "Consumer Protection Act, 2019",
+          "url": "https://www.indiacode.nic.in/handle/123456789/1565?view_type=search"
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "keywords": ["education", "school", "student", "mid day meal", "teacher", "classroom", "college admission"],
+      "provisions": [
+        "Articles 14, 21, and 21A of the Constitution of India, as applicable.",
+        "Article 15 of the Constitution of India, where discrimination issues arise.",
+        "The Right of Children to Free and Compulsory Education Act, 2009, where applicable."
+      ],
+      "grounds": [
+        "Because denial of access to education may violate constitutional guarantees of equality and education.",
+        "Because statutory duties relating to school access, infrastructure, or admissions must be enforced."
+      ],
+      "sources": [
+        {
+          "title": "Constitution of India (official Legislative Department page)",
+          "url": "https://legislative.gov.in/constitution-of-india/"
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "keywords": ["hospital", "health", "medical", "medicine", "public health", "oxygen", "ambulance"],
+      "provisions": [
+        "Articles 14 and 21 of the Constitution of India.",
+        "Article 47 of the Constitution of India.",
+        "Applicable public health, clinical establishment, drug control, or hospital administration laws and rules, depending on facts."
+      ],
+      "grounds": [
+        "Because failure of public health systems may violate the right to life and dignity under Article 21.",
+        "Because the State has constitutional obligations to improve public health."
+      ],
+      "sources": [
+        {
+          "title": "Constitution of India (official Legislative Department page)",
+          "url": "https://legislative.gov.in/constitution-of-india/"
+        }
+      ]
+    },
+    {
+      "id": "governance",
+      "keywords": ["corruption", "public authority", "government", "municipal", "tender", "public office", "administration"],
+      "provisions": [
+        "Articles 14, 19, and 21 of the Constitution of India, as applicable.",
+        "Articles 32 and 226 of the Constitution of India for writ remedies, as applicable.",
+        "Relevant parent statute, subordinate rules, notifications, circulars, and administrative instructions governing the impugned action."
+      ],
+      "grounds": [
+        "Because arbitrary State action is vulnerable to challenge under Article 14.",
+        "Because public authorities must act within the bounds of statutory power and public law principles."
+      ],
+      "sources": [
+        {
+          "title": "Constitution of India (official Legislative Department page)",
+          "url": "https://legislative.gov.in/constitution-of-india/"
+        }
+      ]
+    }
+  ]
+}
